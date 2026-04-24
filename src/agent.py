@@ -43,10 +43,10 @@ def compute_stats(column: str, group_by: str = "") -> str:
 
     series = pd.to_numeric(df[column], errors="coerce")
     return json.dumps({
-        "sum": series.sum(),
-        "mean": round(series.mean(), 2),
-        "min": series.min(),
-        "max": series.max(),
+        "sum": float(series.sum()),
+        "mean": round(float(series.mean()), 2),
+        "min": float(series.min()),
+        "max": float(series.max()),
         "count": int(series.count()),
     })
 
@@ -60,9 +60,9 @@ def summarise_column(column: str) -> str:
     if pd.api.types.is_numeric_dtype(series):
         return json.dumps({
             "type": "numeric",
-            "min": series.min(),
-            "max": series.max(),
-            "mean": round(series.mean(), 2),
+            "min": float(series.min()),
+            "max": float(series.max()),
+            "mean": round(float(series.mean()), 2),
             "unique_count": int(series.nunique()),
         })
 
