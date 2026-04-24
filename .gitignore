@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+vendor/
+venv/
+.env
+
+# Build output
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDE & editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+.coverage
+.pytest_cache/
+htmlcov/
+
+# OS files
+.DS_Store
+desktop.ini
+
+# Data & outputs (keep folder structure, ignore contents)
+data/input/*
+data/raw/*
+data/processed/*
+outputs/dashboards/*
+outputs/reports/*
+outputs/exports/*
+!**/.gitkeep
