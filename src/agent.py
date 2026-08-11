@@ -161,7 +161,21 @@ Use the provided tools to query the data before answering. Always base your answ
 
 
 def run_agent(user_question: str, client: anthropic.Anthropic) -> str:
-    """Run one turn of the agentic loop and return the final answer."""
+    """Answer a question about the sales dataset using Claude with tool use.
+
+    Runs the agentic loop: sends the question to Claude along with the
+    available data tools, executes any tool calls Claude requests against
+    the in-memory dataframe, and feeds the results back until Claude
+    produces a final text answer.
+
+    Args:
+        user_question: The natural-language question to answer.
+        client: An initialized Anthropic client used to call the API.
+
+    Returns:
+        The final text answer from Claude, or a placeholder string if no
+        text response was produced or the loop stopped for another reason.
+    """
     messages = [{"role": "user", "content": user_question}]
 
     while True:
